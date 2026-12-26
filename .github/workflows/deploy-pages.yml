@@ -23,13 +23,16 @@ jobs:
     steps:
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Download and unpack built 3D town site
+      - name: Download base photos/terrain (v1.0.0) + V3 AAA overlay (v2.0.0)
         run: |
           mkdir -p _site
-          curl -fSL "https://github.com/${{ github.repository }}/releases/download/v1.0.0/shouning-dist.tar.gz" -o shouning-dist.tar.gz
-          tar -xzf shouning-dist.tar.gz -C _site
+          curl -fSL "https://github.com/${{ github.repository }}/releases/download/v1.0.0/shouning-dist.tar.gz" -o base.tar.gz
+          tar -xzf base.tar.gz -C _site
+          rm -rf _site/assets _site/textures/pbr
+          curl -fSL "https://github.com/${{ github.repository }}/releases/download/v2.0.0/shouning-v3-overlay.tar.gz" -o v3.tar.gz
+          tar -xzf v3.tar.gz -C _site
           touch _site/.nojekyll
-          ls -la _site
+          ls -la _site _site/assets
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
