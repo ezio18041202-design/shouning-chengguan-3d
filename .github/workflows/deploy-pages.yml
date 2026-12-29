@@ -23,7 +23,7 @@ jobs:
     steps:
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Assemble base (v1) + V3 PBR (v2) + 1:1 Menglong Square (v3)
+      - name: Assemble base (v1) + V3 PBR (v2) + Menglong Square V3.1 (v3.1.0)
         run: |
           mkdir -p _site
           curl -fSL "https://github.com/${{ github.repository }}/releases/download/v1.0.0/shouning-dist.tar.gz" -o base.tar.gz
@@ -32,8 +32,8 @@ jobs:
           curl -fSL "https://github.com/${{ github.repository }}/releases/download/v2.0.0/shouning-v3-overlay.tar.gz" -o v2.tar.gz
           tar -xzf v2.tar.gz -C _site
           rm -rf _site/assets
-          curl -fSL "https://github.com/${{ github.repository }}/releases/download/v3.0.0/shouning-menglong-v3.tar.gz" -o v3.tar.gz
-          tar -xzf v3.tar.gz -C _site
+          curl -fSL "https://github.com/${{ github.repository }}/releases/download/v3.1.0/shouning-menglong-v31.tar.gz" -o v31.tar.gz
+          tar -xzf v31.tar.gz -C _site
           touch _site/.nojekyll
           ls -la _site _site/assets _site/textures/menglong
       - name: Upload Pages artifact
